@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Guide</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}"></head><body>
+<header class="nav"><a class="logo" href="{{ url_for('index') }}">STUDENT<span>GUIDE.</span></a>
+<form class="sg-find" action="{{ url_for('search') }}">
+<input type="checkbox" class="checkbox" checked aria-label="Открыть поиск">
+<div class="mainbox"><div class="iconContainer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+<input class="search_input" name="q" placeholder="Поиск" autocomplete="off" required></div></form>
+<nav class="main-nav">
+<a href="{{ url_for('index') }}">Главная</a>
+<a href="{{ url_for('search') }}">Поиск</a>
+<p class="grp">Учёба</p>
+<a href="{{ url_for('schedule') }}">Расписание</a>
+<a href="{{ url_for('bells') }}">Звонки</a>
+<a href="{{ url_for('teachers') }}">Преподаватели</a>
+<a href="{{ url_for('specialties') }}">Специальности</a>
+<p class="grp">Колледж</p>
+<a href="{{ url_for('events') }}">События</a>
+<a href="{{ url_for('about') }}">О проекте</a>
+<p class="grp">Помощь</p>
+<a href="{{ url_for('questions') }}">Задать вопрос</a>
+<a href="{{ url_for('contacts') }}">Контакты</a>
+<a href="{{ url_for('faq') }}">FAQ</a>
+<p class="grp">Аккаунт</p>
+{% if current_user %}
+{% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}">Админ-панель</a>{% endif %}
+<a class="user-chip" href="{{ url_for('profile') }}">{{ current_user.display_name or current_user.full_name }}</a>
+<a href="{{ url_for('logout') }}">Выйти</a>
+{% else %}<a href="{{ url_for('login') }}">Войти</a><a href="{{ url_for('register') }}">Регистрация</a>{% endif %}
+</nav></header>
+<main class="wrap">
+{% for category, message in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>STUDENT GUIDE <span>Справочник первокурсника</span></footer>
+<button type="button" id="up" aria-label="Наверх">↑</button><script src="{{ url_for('static', filename='ui.js') }}"></script></body></html>

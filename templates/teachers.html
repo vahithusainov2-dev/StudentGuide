@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Преподаватели</h1>
+{% if current_user and current_user.role == 'admin' %}<p><a class="button" href="{{ url_for('manage', table='teachers') }}">+ Добавить или изменить преподавателей</a></p>{% endif %}
+<input class="filter" type="search" placeholder="Начните вводить для поиска…" aria-label="Поиск">
+<div class="table-wrap"><table><tr><th>ФИО</th><th>Должность</th><th>Отделение</th><th>E-mail</th></tr>{% for r in rows %}<tr><td>{{ r.full_name }}</td><td>{{ r.position }}</td><td>{{ r.department }}</td><td>{{ r.email }}</td></tr>{% else %}<tr><td colspan="4">Пока записей нет.</td></tr>{% endfor %}</table></div>
+{% endblock %}

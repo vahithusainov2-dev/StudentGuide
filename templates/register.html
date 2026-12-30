@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth"><h1>Регистрация</h1><form method="post"><label>Имя и фамилия<input type="text" name="full_name" required></label><label>E-mail<input type="email" name="email" required></label><label>Пароль (от 8 символов)<input type="password" name="password" required></label><label>Повторите пароль<input type="password" name="confirm" required></label><button>СОЗДАТЬ АККАУНТ</button></form></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">События</h1>
+{% if current_user and current_user.role == 'admin' %}<p><a class="button" href="{{ url_for('manage', table='events') }}">+ Добавить или изменить события</a></p>{% endif %}
+<div class="cards">{% for e in rows %}<div class="card"><p class="eyebrow">{{ e.event_date }}</p><h3>{{ e.title }}</h3><p>{{ e.description }}</p></div>{% else %}<div class="empty-state">Событий пока нет.</div>{% endfor %}</div>
+{% endblock %}

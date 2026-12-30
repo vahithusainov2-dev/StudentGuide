@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+{% set admin = current_user and current_user.role == 'admin' %}
+{% if announcements or admin %}<section class="news">
+{% for a in announcements %}<div class="ann"><b>📢 {{ a.title }}</b><span>{{ a.text }}</span><small>{{ a.created_at[:10] }}</small></div>{% endfor %}
+{% if admin %}<a class="small-link" href="{{ url_for('manage', table='announcements') }}">Добавить или изменить объявления</a>{% endif %}
+</section>{% endif %}
+
+<section class="hero"><div><p class="eyebrow">ПУТЕВОДИТЕЛЬ ДЛЯ ПЕРВОКУРСНИКА</p><h1>YOUR COLLEGE.<br><span>YOUR FUTURE.</span></h1>
+<p class="lead">Всё важное о студенческой жизни — в одном месте.</p><a class="button" href="#materials">ИЗУЧИТЬ СПРАВОЧНИК ↘</a></div>
+<div class="hero-art"><div class="art-mark">SG</div><p>START HERE<br>BUILD YOUR WAY</p></div></section>
+<section class="now"><div class="section-head"><h2>Сейчас идёт пара</h2><select id="nowgroup" aria-label="Группа" hidden></select></div>
+<div class="cards"><div class="card"><p class="eyebrow">СЕЙЧАС</p><h3 id="now-title">—</h3><p id="now-info"></p></div>
+<div class="card"><p class="eyebrow">СЛЕДУЮЩАЯ</p><h3 id="next-title">—</h3><p id="next-info"></p></div></div>
+{% if admin %}<a class="small-link" href="{{ url_for('manage', table='schedule') }}">Изменить пары</a> · <a class="small-link" href="{{ url_for('manage', table='bells') }}">Изменить звонки</a>{% endif %}
+<h3>Пары на сегодня</h3><div id="today"></div>
+<script type="application/json" id="now-data">{{ {'lessons': lessons, 'bells': bells}|tojson }}</script></section>
+<section class="subsection"><h2>Быстрый доступ</h2><div class="tiles"><a class="card" href="{{ url_for('schedule') }}"><span class="ico">🗓</span><h3>Расписание</h3><p>Пары по дням</p></a><a class="card" href="{{ url_for('teachers') }}"><span class="ico">👩‍🏫</span><h3>Преподаватели</h3><p>Кто ведёт и как связаться</p></a><a class="card" href="{{ url_for('specialties') }}"><span class="ico">🎓</span><h3>Специальности</h3><p>Направления колледжа</p></a><a class="card" href="{{ url_for('events') }}"><span class="ico">🎉</span><h3>События</h3><p>Что будет в колледже</p></a><a class="card" href="{{ url_for('faq') }}"><span class="ico">❓</span><h3>FAQ</h3><p>Частые вопросы</p></a><a class="card" href="{{ url_for('contacts') }}"><span class="ico">📞</span><h3>Контакты</h3><p>Куда обращаться</p></a></div></section>
+<section class="subsection"><h2>Чек-лист первокурсника</h2><p class="muted" id="done"></p><div class="bar"><i id="fill"></i></div><div class="check"><label><input type="checkbox" data-step="0"><span>Узнать своего куратора</span></label><label><input type="checkbox" data-step="1"><span>Найти расписание группы</span></label><label><input type="checkbox" data-step="2"><span>Получить студенческий билет</span></label><label><input type="checkbox" data-step="3"><span>Записаться в библиотеку</span></label><label><input type="checkbox" data-step="4"><span>Прочитать правила внутреннего распорядка</span></label><label><input type="checkbox" data-step="5"><span>Выбрать кружок или секцию</span></label></div></section>
+<section id="materials">{% if current_user and current_user.role == 'admin' %}<p><a class="button" href="{{ url_for('manage', table='sections') }}">+ Добавить или изменить материалы</a></p>{% endif %}
+<div class="section-head"><h2>Материалы</h2><form class="search"><input name="q" value="{{ q }}" placeholder="Поиск"><button>НАЙТИ</button></form></div>
+<div class="cards">{% for s in sections %}<a class="card" href="{{ url_for('section', section_id=s.id) }}"><p class="eyebrow">{{ s.category }}</p><h3>{{ s.title }}</h3><p>{{ s.content|truncate(100) }}</p></a>
+{% else %}<div class="empty-state">Ничего не найдено.</div>{% endfor %}</div></section>
+{% if events %}<section class="subsection"><h2>Ближайшие события</h2><div class="cards">{% for e in events %}<div class="card"><p class="eyebrow">{{ e.event_date }} <b class="left" data-date="{{ e.event_date }}"></b></p><h3>{{ e.title }}</h3><p>{{ e.description }}</p></div>{% endfor %}</div></section>{% endif %}
+{% endblock %}

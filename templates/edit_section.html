@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Редактирование</h1>
+<form class="panel-form" method="post"><input name="title" value="{{ item.title }}" required><input name="category" value="{{ item.category }}"><textarea name="content" required>{{ item.content }}</textarea><button>СОХРАНИТЬ</button></form>
+{% endblock %}

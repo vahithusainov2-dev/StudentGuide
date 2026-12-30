@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Профиль</h1>
+<div class="profile-card"><h2>{{ user.display_name }}</h2><p class="muted">{{ user.full_name }}<br>{{ user.email }}<br>Роль: {{ user.role }}</p>
+<form class="panel-form" method="post"><input name="display_name" value="{{ user.display_name }}" required><button>СОХРАНИТЬ НИК</button></form>
+<a class="small-link" href="{{ url_for('password') }}">Сменить пароль</a></div>
+{% endblock %}

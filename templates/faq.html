@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Частые вопросы</h1>
+{% if current_user and current_user.role == 'admin' %}<p><a class="button" href="{{ url_for('manage', table='faqs') }}">+ Добавить или изменить вопросы</a></p>{% endif %}
+<input class="filter" type="search" placeholder="Начните вводить для поиска…" aria-label="Поиск">
+<div class="faq-list">{% for f in rows %}<details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}</div>
+{% endblock %}

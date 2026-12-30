@@ -1,0 +1,28 @@
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tiles .card{min-height:150px}.ico{font-size:30px}.tiles h3{margin:10px 0 2px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 20px}.bar i{display:block;height:100%;width:0;background:var(--text);transition:width .5s}
+.check{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check label{display:flex;gap:12px;align-items:center;padding:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer}
+.check input{width:18px;height:18px;flex:none;accent-color:#73C0FC}.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}html .chips button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:30px}html .chips button.on{background:var(--text);color:var(--bg)}
+.filter{max-width:420px;margin-bottom:22px;border-radius:30px!important}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:#73C0FC;z-index:40}
+html #up{position:fixed;right:20px;bottom:20px;width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}html #up.on{opacity:1;pointer-events:auto}
+[hidden]{display:none!important}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.tiles,.check{grid-template-columns:1fr}}
+.sg-drawer .grp{margin:14px 14px 2px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);font-weight:800}
+.sg-drawer a{padding:8px 14px!important}
+/* Поисковик: основа — Uiverse.io, автор vnuny */
+.nav>.sg-find{position:relative;width:fit-content;margin-left:auto}
+.nav>.sg-find~.switch{margin-left:0}
+.sg-find .mainbox{width:230px;height:44px;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;border-radius:160px;background:#000;border:1px solid var(--line);transition:all .3s ease}
+html .sg-find .checkbox{width:30px;height:30px;position:absolute;right:10px;top:7px;z-index:9;cursor:pointer;appearance:none;border:0;padding:0;margin:0;background:transparent;box-shadow:none}
+.sg-find .checkbox:checked~.mainbox{width:46px}
+.sg-find .checkbox:checked~.mainbox .search_input{width:0;height:0;padding:0;visibility:hidden}
+html .sg-find .search_input{width:170px;height:100%;background:transparent;border:0;box-shadow:none;outline:none;padding:0 0 2px 10px;font-size:15px;color:#fff}
+.sg-find .search_input::placeholder{color:#ffffffc6}
+.sg-find .iconContainer{display:flex;justify-content:center;width:44px;flex:none}
+@media(max-width:600px){html .sg-find .search_input{width:120px}.sg-find .mainbox{width:180px}}
+.news{display:grid;gap:8px;padding-top:20px}.ann{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-left:3px solid #73C0FC;border-radius:8px}.ann small{margin-left:auto;color:var(--soft)}
+.now{padding-top:40px}.now .cards{grid-template-columns:1fr 1fr}.now select{width:auto;min-width:160px}@media(max-width:600px){.now .cards{grid-template-columns:1fr}}
+.now .card.rv{opacity:1;transform:none}
+.now h3{margin:26px 0 10px}.lesson{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 18px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.lesson span{color:var(--muted)}.lesson span:last-child{margin-left:auto}.lesson.on{border-color:#73C0FC}.lesson.past{opacity:.55}

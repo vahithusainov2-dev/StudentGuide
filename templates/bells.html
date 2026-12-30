@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Звонки</h1>
+<div class="table-wrap"><table><tr><th>Номер пары</th><th>Начало</th><th>Конец</th><th>Перемена после пары</th></tr>
+{% for r in rows %}<tr><td>{{ r.lesson_number }}</td><td>{{ r.start_time }}</td><td>{{ r.end_time }}</td>
+<td>{% if not loop.last %}{% set n = rows[loop.index] %}{{ (n.start_time[:2]|int * 60 + n.start_time[3:5]|int) - (r.end_time[:2]|int * 60 + r.end_time[3:5]|int) }} мин{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">Расписание звонков пока не заполнено.</td></tr>{% endfor %}</table></div>
+{% if current_user and current_user.role == 'admin' %}<a class="button" href="{{ url_for('manage', table='bells') }}">ИЗМЕНИТЬ ЗВОНКИ</a>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Админ-панель</h1>
+<div class="stats">{% for name, value in counts.items() %}<div class="stat"><b>{{ value }}</b><span>{{ {'sections':'материалы','users':'пользователи','events':'события','faqs':'вопросы','teachers':'преподаватели','specialties':'специальности'}[name] }}</span></div>{% endfor %}</div>
+<div class="admin-grid">
+<form class="panel-form" method="post" action="{{ url_for('add_section') }}"><h3>Новый материал</h3><input name="title" placeholder="Название" required><input name="category" placeholder="Категория"><textarea name="content" placeholder="Текст" required></textarea><button>ОПУБЛИКОВАТЬ</button></form>
+<form class="panel-form" method="post" action="{{ url_for('add_event') }}"><h3>Новое событие</h3><input name="title" placeholder="Название" required><input type="date" name="event_date" required><textarea name="description" placeholder="Описание" required></textarea><button>ДОБАВИТЬ</button></form>
+<form class="panel-form" method="post" action="{{ url_for('add_faq') }}"><h3>Новый вопрос FAQ</h3><input name="question" placeholder="Вопрос" required><textarea name="answer" placeholder="Ответ" required></textarea><button>ДОБАВИТЬ</button></form></div>
+<h2>Материалы</h2>{% for s in sections %}<div class="admin-row"><div>{{ s.title }}</div><div class="row-actions"><a class="small-link" href="{{ url_for('edit_section', item_id=s.id) }}">Изменить</a><form method="post" action="{{ url_for('delete_section', item_id=s.id) }}"><button class="danger small-button">Удалить</button></form></div></div>{% endfor %}
+<h2>События</h2>{% for e in events %}<div class="admin-row"><div>{{ e.title }}</div><form method="post" action="{{ url_for('delete_event', item_id=e.id) }}"><button class="danger small-button">Удалить</button></form></div>{% endfor %}
+<h2>FAQ</h2>{% for f in faqs %}<div class="admin-row"><div>{{ f.question }}</div><form method="post" action="{{ url_for('delete_faq', item_id=f.id) }}"><button class="danger small-button">Удалить</button></form></div>{% endfor %}
+<h2>Пользователи</h2>{% for u in users %}<div class="admin-row"><div>{{ u.display_name }}<small>{{ u.email }}</small></div>{% if u.id != current_user.id %}<form class="role-form" method="post" action="{{ url_for('change_role', user_id=u.id) }}"><select name="role"><option value="student">student</option><option value="admin" {% if u.role == 'admin' %}selected{% endif %}>admin</option></select><button class="small-button">Сохранить</button></form>{% endif %}</div>{% endfor %}
+<h2>Журнал действий</h2>{% for l in logs %}<div class="admin-row"><div>{{ l.actor_name }}: {{ l.action }}<small>{{ l.created_at }}</small></div></div>{% endfor %}
+{% endblock %}

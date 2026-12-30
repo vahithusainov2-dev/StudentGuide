@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Расписание</h1>
+{% if current_user and current_user.role == 'admin' %}<p><a class="button" href="{{ url_for('manage', table='schedule') }}">+ Добавить или изменить пары</a></p>{% endif %}
+<div class="chips" id="groups"></div><div class="chips" id="days"></div><div class="table-wrap"><table><tr><th>День</th><th>Номер пары</th><th>Предмет</th><th>Преподаватель</th><th>Кабинет</th><th>Начало</th><th>Конец</th><th>Группа</th>{% if current_user and current_user.role == 'admin' %}<th></th>{% endif %}</tr>{% for r in rows %}<tr><td>{{ r.weekday }}</td><td>{{ r.lesson_number }}</td><td>{{ r.subject }}</td><td>{{ r.teacher }}</td><td>{{ r.room }}</td><td>{{ r.start_time }}</td><td>{{ r.end_time }}</td><td>{{ r.group_name or '' }}</td>{% if current_user and current_user.role == 'admin' %}<td><a class="small-link" href="{{ url_for('manage', table='schedule') }}#r{{ r.id }}">Изменить</a></td>{% endif %}</tr>{% else %}<tr><td colspan="7">Пока записей нет.</td></tr>{% endfor %}</table></div>
+{% endblock %}

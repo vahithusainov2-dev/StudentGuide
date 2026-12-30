@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ 'Вопросы студентов' if admin else 'Задать вопрос' }}</h1>
+{% if not admin %}<form class="panel-form" method="post"><textarea name="text" placeholder="Ваш вопрос" required maxlength="1000"></textarea><button>ОТПРАВИТЬ</button></form>{% endif %}
+{% for r in rows %}<div class="profile-card" style="margin-bottom:14px">
+<p class="eyebrow">{{ r.author }} · {{ r.created_at[:10] }}</p><p>{{ r.text }}</p>
+{% if admin %}<form class="panel-form" method="post"><input type="hidden" name="id" value="{{ r.id }}"><textarea name="text" placeholder="Ответ" required>{{ r.answer }}</textarea><button>ОТВЕТИТЬ</button></form>
+{% else %}<p class="muted">{{ r.answer or 'Ответа пока нет.' }}</p>{% endif %}</div>
+{% else %}<p class="muted">Вопросов пока нет.</p>{% endfor %}
+{% endblock %}

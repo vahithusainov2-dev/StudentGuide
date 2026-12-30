@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Контакты</h1>
+{% if current_user and current_user.role == 'admin' %}<p><a class="button" href="{{ url_for('manage', table='contacts') }}">+ Добавить или изменить контакты</a></p>{% endif %}
+<div class="table-wrap"><table><tr><th>Название</th><th>Значение</th></tr>{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.value }}</td></tr>{% else %}<tr><td colspan="2">Пока записей нет.</td></tr>{% endfor %}</table></div>
+{% endblock %}

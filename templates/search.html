@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Поиск</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Что найти?" autofocus><button>НАЙТИ</button></form>
+<div class="cards" style="margin-top:22px">{% for label, head, text, link in results %}
+<a class="card" href="{{ link }}"><p class="eyebrow">{{ label }}</p><h3>{{ head }}</h3><p>{{ text|truncate(100) }}</p></a>
+{% else %}{% if q %}<div class="empty-state">Ничего не найдено.</div>{% endif %}{% endfor %}</div>
+{% endblock %}
